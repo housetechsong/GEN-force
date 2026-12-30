@@ -1,0 +1,1 @@
+ Give every material that shows a surface pattern, print, grain, weave or label in the photo a colour map that reproduces it: a small DataTexture drawn in code on the right face, with UVs on that geometry. Keep a flat color only where the photo shows a plain surface.

@@ -1,0 +1,1 @@
+ In this pass be a strict judge first. Name to yourself the ten largest visible differences between the photo and the module, of any kind, and correct all ten in this reply, largest first. A correction has to be visible at a glance.

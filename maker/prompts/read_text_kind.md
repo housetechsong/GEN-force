@@ -1,0 +1,1 @@
+ Also say what the main object is: "soft_or_organic" for plush toys, fabric, clothing, cushions, pillows, soft bags, food, plants, flowers, animals and other soft or natural shapes; "manufactured" for everything else.

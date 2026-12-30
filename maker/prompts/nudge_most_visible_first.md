@@ -1,0 +1,1 @@
+ Write the edit blocks in the order of how much they change the picture, the most visible one first, wherever they are in the code, and keep the whole reply under 12,000 tokens: when that is too little for everything, leave the smallest changes out.

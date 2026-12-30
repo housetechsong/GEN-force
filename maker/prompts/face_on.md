@@ -1,0 +1,1 @@
+Is the main object one rigid thin flat piece whose broad face the photo shows, such as a disc, plate, coin, washer, gear, lid, badge, tile or glass pane? A coiled rope or cable, a mattress, cushion, rug, mat, book, box, bowl, tray with raised sides, or vehicle is not. Answer yes or no.

@@ -1,0 +1,1 @@
+ Also make every raised decoration the photo shows (sculpted figures, reliefs, embossing, carved patterns, feathers and other attached pieces) as real 3D geometry, not a texture, with its size and height as in the photo.

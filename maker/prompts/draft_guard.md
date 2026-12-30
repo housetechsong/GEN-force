@@ -1,0 +1,1 @@
+Keep the module compact and finish it: never type out long lists of coordinates, outlines or data (map or coastline outlines, contours, point clouds, glyph paths, pixel tables). Build such patterns from a few procedural curves, loops, noise or a short table of at most about 30 points.
