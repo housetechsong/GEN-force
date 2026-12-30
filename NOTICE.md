@@ -10,7 +10,8 @@ The weights in `maker/rater/weights` were trained by the authors of forge3d from
 (https://github.com/facebookresearch/dinov2), Copyright (c) Meta Platforms, Inc. and affiliates, licensed under the Apache
 License, Version 2.0. The authors changed them by training; a copy of the license is in `maker/rater/weights/LICENSE`. In a
 part of the training they learned to predict the outputs of the vision part of GLM-4.6V-Flash
-(https://huggingface.co/zai-org/GLM-4.6V-Flash, MIT License); no weights or code of that model are included.
+(https://huggingface.co/zai-org/GLM-4.6V-Flash, MIT License); no weights or code of that model are included. For this
+miner the weights were changed again by further training.
 
 MIT License
 

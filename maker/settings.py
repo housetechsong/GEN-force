@@ -18,7 +18,7 @@ SECOND_STRONG = True  # photos that are not ABOVE_SIZE also get two strong edits
 SECOND_SOFTER = True  # the second strong edit may also look slightly worse to the rater, like the first one
 SIDE_TURN = True
 LEAN_RULES = True  # the last choice of the lean also works when the wrapper still leans the object by its own rules
-THIRD_STRONG = True  # a third strong edit when the credits allow it, in place of the second small step
+THIRD_STRONG = False  # a third strong edit when the credits allow it, in place of the second small step
 
 # Models
 SOL = "gpt-6.2-sol"
