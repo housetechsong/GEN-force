@@ -75,6 +75,16 @@ class Rater:
             return (s.RATER_WORK + extra - self._spent) / self._price(views)
 
     @contextmanager
+    def not_counted(self) -> Iterator[None]:
+        """Ratings inside do not count toward the work limit. Whoever uses this limits the number of versions."""
+        with self._guarded():
+            spent = self._spent
+        try:
+            yield
+        finally:
+            self._spent = spent
+
+    @contextmanager
     def _guarded(self) -> Iterator[None]:
         try:
             self._begin()

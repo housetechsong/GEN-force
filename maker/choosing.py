@@ -24,7 +24,7 @@ def best(
     may_go_on: Callable[[], bool],
 ) -> str:
     """The source to deliver. The first version is the finished one, which stays unless another is clearly better."""
-    source, views = _best_version(versions, rater, is_sound)
+    source, views = best_version(versions, rater, is_sound)
     fixed = _with_fixed_lean(source, views, show, may_go_on) if s.LEAN_RULES and _lean_of(source) is None else source
     now = _lean_of(fixed)
     if now is None:
@@ -76,7 +76,7 @@ def _lean_steps() -> list[tuple[int, float]]:
     return steeper + [(-less, s.LEAN_PRICE_LESS) for less in s.LEAN_STEPS_LESS]
 
 
-def _best_version(versions: Sequence[Shown], rater: Rater, is_sound: Callable[[str], bool]) -> Shown:
+def best_version(versions: Sequence[Shown], rater: Rater, is_sound: Callable[[str], bool]) -> Shown:
     finished, *others = versions
     promising = _promising(others, finished, rater)
     better = [one for one in promising if rater.above("rate", one[1], finished[1], s.PASS_LEAST)]

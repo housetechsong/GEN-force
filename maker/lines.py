@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import json
 
-from . import pictures, prompts, strong
+from . import passes, pictures, prompts, strong
 from . import settings as s
 from .calls import Call
 from .job import Job
 from .prompts import text, words
-from .schedule import FIRST_LINE_STEP, Line
+from .schedule import FIRST_LINE_STEP, Line, Step
 from .versions import Version
 
 
@@ -45,7 +45,18 @@ def _follow(job: Job, line: Line, version: Version, kept: tuple[float, ...]) -> 
         call = job.fitting_rewrite(version, step, index, s.ID_STEP * (index + 1) + 10 * line.number, kept)
         new = job.workshop.build(call, version) if call else None
         version = job.better(version, new, step, index, line.number)
+        if s.EARLY_PASSES and index == FIRST_LINE_STEP and len(job.plan.lines) == 1:
+            version = _with_early_pass(job, line.steps[-1], version)
     return version
+
+
+def _with_early_pass(job: Job, following: Step, version: Version) -> Version:
+    """The version, or a short edit of it that is clearly better, as far as the credits for the steps after it allow."""
+
+    def leaves_enough(costs: tuple[float, ...]) -> bool:
+        return strong.fits_later(job, following, version, (), costs)
+
+    return passes.early_version(job, version, leaves_enough)
 
 
 def face_on(job: Job, first: Version) -> None:

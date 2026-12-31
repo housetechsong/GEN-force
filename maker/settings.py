@@ -18,6 +18,7 @@ SECOND_STRONG = True  # photos that are not ABOVE_SIZE also get two strong edits
 SECOND_SOFTER = True  # the second strong edit may also look slightly worse to the rater, like the first one
 SIDE_TURN = True
 LEAN_RULES = True  # the last choice of the lean also works when the wrapper still leans the object by its own rules
+EARLY_PASSES = True  # short edits by LUNA also after the first small step, the rater picks the best one or none
 THIRD_STRONG = False  # a third strong edit when the credits allow it, in place of the second small step
 
 # Models
@@ -101,6 +102,7 @@ ID_COMPARE = 9000
 ID_LINES = 9200
 ID_REVIEW = 9401
 ID_PASS = 9710
+ID_EARLY_PASS = 9740
 ID_SPEED = 9770
 ID_UNSTRETCH = (9790, 9791)
 ID_FACE_ON = 9960
@@ -129,6 +131,7 @@ RATINGS_LAST = 3  # a base for the last choice and the leans needs this many
 RATINGS_UNDO = 9  # with fewer left, a strong edit is kept without a rating
 
 # The last choice between the finished version and the last passes
+KEPT_AFTER_EARLY = 2  # last passes that the steps before must leave credits for, when there were early ones
 GLANCE_KEPT = 4  # versions that the first network lets through to all three
 PASS_LEAST = 0.1  # a last pass must be better by this much
 PASS_TRIES = 4  # versions of one reply: whole, or without one of its edits
@@ -158,6 +161,7 @@ RESCUE_TRIES = 24
 RENDER_CAP = 76
 ROOM_STEPS = 18
 ROOM_PAINTED = 24
+ROOM_EARLY = 46  # what the short edits after the first small step must leave
 ROOM_LEAN = 25
 ROOM_LAST = 6
 ROOM_PASSES = 8

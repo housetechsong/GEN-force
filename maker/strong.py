@@ -130,9 +130,11 @@ def _tell_room(call: Call, most: int) -> None:
 # ---- what the steps before must leave ----
 
 
-def fits_later(job: Job, step: Step, version: Version, kept: tuple[float, ...]) -> bool:
+def fits_later(
+    job: Job, step: Step, version: Version, kept: tuple[float, ...], before: tuple[float, ...] = ()
+) -> bool:
     """Whether the first strong edit and what follows it still fit after this step. `kept` is what the choice between
-    two lines needs."""
+    two lines needs, `before` are costs that come before the step."""
     if s.FINISHER in job.desk.lost:
         return True
     edit = job.plan.strong[0]
@@ -144,6 +146,7 @@ def fits_later(job: Job, step: Step, version: Version, kept: tuple[float, ...]) 
     )
     choice = job.judge.question(0, b"", b"", s.LINE_ANGLES[0], s.OUTPUT_ASK, s.JUDGE_QUICK)
     costs = [
+        *before,
         now.estimate(s.STEP_OUTPUT),
         *job.judge.costs(step.angles, s.OUTPUT_ASK_LATE),
         *(choice.estimate(s.RATED_OUTPUT),) * len(kept),

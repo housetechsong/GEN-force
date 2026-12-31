@@ -96,6 +96,8 @@ _QUICK = _passes(
     *(("xhigh", nudges) for nudges in ((), ("evaluator",), ("patterns", "shine"), ("ten_differences",)) * 2),
 )
 
+EARLY = _QUICK  # the short edits after the first small step
+
 _SLIGHTLY_WORSE = -0.25  # still good enough: the rater is too strict with small losses
 
 ABOVE = Plan(
@@ -143,6 +145,8 @@ OTHER_TWICE = replace(
 def plan_for(photo_size: tuple[int, int]) -> Plan:
     plan = ABOVE if photo_size == ABOVE_SIZE else OTHER_TWICE if s.SECOND_STRONG else OTHER
     plan = _softer(plan) if s.SECOND_SOFTER else plan
+    if s.EARLY_PASSES and len(plan.lines) == 1:  # the early passes are paid by the last ones, not by the strong edits
+        plan = replace(plan, kept_passes=min(plan.kept_passes, s.KEPT_AFTER_EARLY))
     return _thrice(plan) if s.THIRD_STRONG and not plan.strong[1].only_first else plan
 
 
